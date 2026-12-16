@@ -1,0 +1,109 @@
+Date,Year,Month,Month_Name,Checkpost,FICN_Incidents,Arms_Incidents,Drugs_Incidents,Contraband_Incidents,Is_Election,Is_By_Election,Is_Holi,Is_Major_Festival,Is_Monsoon,Active_Events,Total_Incidents,Weighted_Risk_Score,Risk_Label
+2024-01-01,2024,1,January,Raxaul,14,8,13,26,0,0,0,0,0,Normal Period,61,374,Medium
+2024-01-01,2024,1,January,Jogbani,8,5,16,19,0,0,0,0,0,Normal Period,48,286,Medium
+2024-01-01,2024,1,January,Bhimnagar,7,4,10,15,0,0,0,0,0,Normal Period,36,216,Low
+2024-02-01,2024,2,February,Raxaul,14,10,13,22,0,0,0,0,0,Normal Period,59,378,Medium
+2024-02-01,2024,2,February,Jogbani,10,5,17,20,0,0,0,0,0,Normal Period,52,312,Medium
+2024-02-01,2024,2,February,Bhimnagar,7,4,10,14,0,0,0,0,0,Normal Period,35,212,Low
+2024-03-01,2024,3,March,Raxaul,13,9,30,31,0,0,1,0,0,Holi Festival,83,498,High
+2024-03-01,2024,3,March,Jogbani,10,6,46,24,0,0,1,0,0,Holi Festival,86,512,High
+2024-03-01,2024,3,March,Bhimnagar,6,4,23,20,0,0,1,0,0,Holi Festival,53,306,Medium
+2024-04-01,2024,4,April,Raxaul,34,19,11,29,1,0,0,0,0,General/Assembly Election,93,644,Critical
+2024-04-01,2024,4,April,Jogbani,26,15,15,24,1,0,0,0,0,General/Assembly Election,80,544,Critical
+2024-04-01,2024,4,April,Bhimnagar,17,12,10,17,1,0,0,0,0,General/Assembly Election,56,384,High
+2024-05-01,2024,5,May,Raxaul,36,21,12,29,1,0,0,0,0,General/Assembly Election,98,686,Critical
+2024-05-01,2024,5,May,Jogbani,21,14,15,22,1,0,0,0,0,General/Assembly Election,72,486,High
+2024-05-01,2024,5,May,Bhimnagar,17,14,8,18,1,0,0,0,0,General/Assembly Election,57,396,High
+2024-06-01,2024,6,June,Raxaul,12,9,12,25,0,0,0,0,0,Normal Period,58,358,Medium
+2024-06-01,2024,6,June,Jogbani,11,7,15,19,0,0,0,0,0,Normal Period,52,324,Medium
+2024-06-01,2024,6,June,Bhimnagar,8,5,7,12,0,0,0,0,0,Normal Period,32,204,Low
+2024-07-01,2024,7,July,Raxaul,13,10,12,22,0,0,0,0,1,Monsoon Season,57,364,Medium
+2024-07-01,2024,7,July,Jogbani,9,7,17,17,0,0,0,0,1,Monsoon Season,50,312,Medium
+2024-07-01,2024,7,July,Bhimnagar,8,5,9,17,0,0,0,0,1,Monsoon Season,39,236,Low
+2024-08-01,2024,8,August,Raxaul,12,10,11,20,0,0,0,0,1,Monsoon Season,53,342,Medium
+2024-08-01,2024,8,August,Jogbani,11,7,17,18,0,0,0,0,1,Monsoon Season,53,332,Medium
+2024-08-01,2024,8,August,Bhimnagar,6,5,7,15,0,0,0,0,1,Monsoon Season,33,200,Low
+2024-09-01,2024,9,September,Raxaul,12,8,12,22,0,0,0,0,0,Normal Period,54,336,Medium
+2024-09-01,2024,9,September,Jogbani,10,7,15,21,0,0,0,0,0,Normal Period,53,324,Medium
+2024-09-01,2024,9,September,Bhimnagar,6,5,8,13,0,0,0,0,0,Normal Period,32,198,Low
+2024-10-01,2024,10,October,Raxaul,18,7,20,36,0,0,0,1,0,Diwali/Chhath/Festive Season,81,478,High
+2024-10-01,2024,10,October,Jogbani,11,5,26,27,0,0,0,1,0,Diwali/Chhath/Festive Season,69,402,High
+2024-10-01,2024,10,October,Bhimnagar,9,5,17,20,0,0,0,1,0,Diwali/Chhath/Festive Season,51,304,Medium
+2024-11-01,2024,11,November,Raxaul,26,16,22,40,0,1,0,1,0,"By-Election, Diwali/Chhath/Festive Season",104,660,Critical
+2024-11-01,2024,11,November,Jogbani,22,11,32,26,0,1,0,1,0,"By-Election, Diwali/Chhath/Festive Season",91,582,Critical
+2024-11-01,2024,11,November,Bhimnagar,13,8,15,18,0,1,0,1,0,"By-Election, Diwali/Chhath/Festive Season",54,346,Medium
+2024-12-01,2024,12,December,Raxaul,17,9,17,31,0,0,0,1,0,Year-End Festive Transit,74,452,High
+2024-12-01,2024,12,December,Jogbani,12,7,31,37,0,0,0,1,0,Year-End Festive Transit,87,500,High
+2024-12-01,2024,12,December,Bhimnagar,9,4,12,21,0,0,0,1,0,Year-End Festive Transit,46,268,Medium
+2025-01-01,2025,1,January,Raxaul,14,9,12,25,0,0,0,0,0,Normal Period,60,374,Medium
+2025-01-01,2025,1,January,Jogbani,12,6,17,19,0,0,0,0,0,Normal Period,54,334,Medium
+2025-01-01,2025,1,January,Bhimnagar,5,5,9,18,0,0,0,0,0,Normal Period,37,216,Low
+2025-02-01,2025,2,February,Raxaul,15,10,12,22,0,0,0,0,0,Normal Period,59,380,High
+2025-02-01,2025,2,February,Jogbani,9,6,20,19,0,0,0,0,0,Normal Period,54,328,Medium
+2025-02-01,2025,2,February,Bhimnagar,8,4,11,15,0,0,0,0,0,Normal Period,38,230,Low
+2025-03-01,2025,3,March,Raxaul,14,9,28,33,0,0,1,0,0,Holi Festival,84,502,High
+2025-03-01,2025,3,March,Jogbani,10,5,36,27,0,0,1,0,0,Holi Festival,78,454,High
+2025-03-01,2025,3,March,Bhimnagar,9,5,22,19,0,0,1,0,0,Holi Festival,55,330,Medium
+2025-04-01,2025,4,April,Raxaul,16,10,12,28,0,0,0,0,0,Normal Period,66,412,High
+2025-04-01,2025,4,April,Jogbani,11,8,17,18,0,0,0,0,0,Normal Period,54,342,Medium
+2025-04-01,2025,4,April,Bhimnagar,6,7,12,14,0,0,0,0,0,Normal Period,39,246,Low
+2025-05-01,2025,5,May,Raxaul,14,11,11,23,0,0,0,0,0,Normal Period,59,380,High
+2025-05-01,2025,5,May,Jogbani,11,6,17,21,0,0,0,0,0,Normal Period,55,334,Medium
+2025-05-01,2025,5,May,Bhimnagar,8,7,10,16,0,0,0,0,0,Normal Period,41,258,Medium
+2025-06-01,2025,6,June,Raxaul,12,9,12,22,0,0,0,0,0,Normal Period,55,346,Medium
+2025-06-01,2025,6,June,Jogbani,9,6,18,18,0,0,0,0,0,Normal Period,51,312,Medium
+2025-06-01,2025,6,June,Bhimnagar,7,5,9,17,0,0,0,0,0,Normal Period,38,228,Low
+2025-07-01,2025,7,July,Raxaul,15,12,12,20,0,0,0,0,1,Monsoon Season,59,392,High
+2025-07-01,2025,7,July,Jogbani,10,7,17,17,0,0,0,0,1,Monsoon Season,51,320,Medium
+2025-07-01,2025,7,July,Bhimnagar,7,6,12,22,0,0,0,0,1,Monsoon Season,47,276,Medium
+2025-08-01,2025,8,August,Raxaul,14,10,11,20,0,0,0,0,1,Monsoon Season,55,358,Medium
+2025-08-01,2025,8,August,Jogbani,11,8,16,18,0,0,0,0,1,Monsoon Season,53,336,Medium
+2025-08-01,2025,8,August,Bhimnagar,5,6,8,17,0,0,0,0,1,Monsoon Season,36,216,Low
+2025-09-01,2025,9,September,Raxaul,14,9,10,22,0,0,0,0,0,Normal Period,55,350,Medium
+2025-09-01,2025,9,September,Jogbani,13,5,15,25,0,0,0,0,0,Normal Period,58,344,Medium
+2025-09-01,2025,9,September,Bhimnagar,11,4,9,15,0,0,0,0,0,Normal Period,39,242,Low
+2025-10-01,2025,10,October,Raxaul,45,20,20,43,1,0,0,1,0,"General/Assembly Election, Diwali/Chhath/Festive Season",128,852,Critical
+2025-10-01,2025,10,October,Jogbani,29,14,27,29,1,0,0,1,0,"General/Assembly Election, Diwali/Chhath/Festive Season",99,650,Critical
+2025-10-01,2025,10,October,Bhimnagar,19,12,16,22,1,0,0,1,0,"General/Assembly Election, Diwali/Chhath/Festive Season",69,456,High
+2025-11-01,2025,11,November,Raxaul,40,24,21,42,1,0,0,1,0,"General/Assembly Election, Diwali/Chhath/Festive Season",127,854,Critical
+2025-11-01,2025,11,November,Jogbani,28,15,25,35,1,0,0,1,0,"General/Assembly Election, Diwali/Chhath/Festive Season",103,664,Critical
+2025-11-01,2025,11,November,Bhimnagar,19,15,17,24,1,0,0,1,0,"General/Assembly Election, Diwali/Chhath/Festive Season",75,500,High
+2025-12-01,2025,12,December,Raxaul,16,8,23,38,0,0,0,1,0,Year-End Festive Transit,85,498,High
+2025-12-01,2025,12,December,Jogbani,13,5,29,32,0,0,0,1,0,Year-End Festive Transit,79,456,High
+2025-12-01,2025,12,December,Bhimnagar,7,5,16,21,0,0,0,1,0,Year-End Festive Transit,49,286,Medium
+2026-01-01,2026,1,January,Raxaul,15,10,13,27,0,0,0,0,0,Normal Period,65,406,High
+2026-01-01,2026,1,January,Jogbani,13,4,17,22,0,0,0,0,0,Normal Period,56,334,Medium
+2026-01-01,2026,1,January,Bhimnagar,8,5,8,16,0,0,0,0,0,Normal Period,37,226,Low
+2026-02-01,2026,2,February,Raxaul,18,8,14,26,0,0,0,0,0,Normal Period,66,412,High
+2026-02-01,2026,2,February,Jogbani,11,6,17,25,0,0,0,0,0,Normal Period,59,350,Medium
+2026-02-01,2026,2,February,Bhimnagar,8,7,11,16,0,0,0,0,0,Normal Period,42,264,Medium
+2026-03-01,2026,3,March,Raxaul,18,10,34,32,0,0,1,0,0,Holi Festival,94,576,Critical
+2026-03-01,2026,3,March,Jogbani,11,6,46,24,0,0,1,0,0,Holi Festival,87,520,Critical
+2026-03-01,2026,3,March,Bhimnagar,9,5,26,21,0,0,1,0,0,Holi Festival,61,362,Medium
+2026-04-01,2026,4,April,Raxaul,33,19,13,26,0,1,0,0,0,By-Election,91,636,Critical
+2026-04-01,2026,4,April,Jogbani,18,11,23,23,0,1,0,0,0,By-Election,75,484,High
+2026-04-01,2026,4,April,Bhimnagar,13,9,11,13,0,1,0,0,0,By-Election,46,312,Medium
+2026-05-01,2026,5,May,Raxaul,14,10,15,28,0,0,0,0,0,Normal Period,67,414,High
+2026-05-01,2026,5,May,Jogbani,8,7,18,23,0,0,0,0,0,Normal Period,56,334,Medium
+2026-05-01,2026,5,May,Bhimnagar,10,3,9,16,0,0,0,0,0,Normal Period,38,228,Low
+2026-06-01,2026,6,June,Raxaul,13,11,14,29,0,0,0,0,0,Normal Period,67,414,High
+2026-06-01,2026,6,June,Jogbani,10,7,19,23,0,0,0,0,0,Normal Period,59,356,Medium
+2026-06-01,2026,6,June,Bhimnagar,8,6,9,15,0,0,0,0,0,Normal Period,38,238,Low
+2026-07-01,2026,7,July,Raxaul,15,11,14,20,0,0,0,0,1,Monsoon Season,60,394,High
+2026-07-01,2026,7,July,Jogbani,11,9,16,18,0,0,0,0,1,Monsoon Season,54,346,Medium
+2026-07-01,2026,7,July,Bhimnagar,8,7,10,22,0,0,0,0,1,Monsoon Season,47,282,Medium
+2026-08-01,2026,8,August,Raxaul,17,12,14,28,0,0,0,0,1,Monsoon Season,71,452,High
+2026-08-01,2026,8,August,Jogbani,11,5,20,19,0,0,0,0,1,Monsoon Season,55,334,Medium
+2026-08-01,2026,8,August,Bhimnagar,8,7,8,17,0,0,0,0,1,Monsoon Season,40,250,Medium
+2026-09-01,2026,9,September,Raxaul,13,9,14,28,0,0,0,0,0,Normal Period,64,390,High
+2026-09-01,2026,9,September,Jogbani,11,5,14,22,0,0,0,0,0,Normal Period,52,310,Medium
+2026-09-01,2026,9,September,Bhimnagar,7,6,11,16,0,0,0,0,0,Normal Period,40,246,Low
+2026-10-01,2026,10,October,Raxaul,33,18,24,36,0,1,0,1,0,"By-Election, Diwali/Chhath/Festive Season",111,732,Critical
+2026-10-01,2026,10,October,Jogbani,22,12,33,31,0,1,0,1,0,"By-Election, Diwali/Chhath/Festive Season",98,618,Critical
+2026-10-01,2026,10,October,Bhimnagar,16,10,17,24,0,1,0,1,0,"By-Election, Diwali/Chhath/Festive Season",67,426,High
+2026-11-01,2026,11,November,Raxaul,15,9,19,29,0,0,0,1,0,Diwali/Chhath/Festive Season,72,440,High
+2026-11-01,2026,11,November,Jogbani,12,7,28,33,0,0,0,1,0,Diwali/Chhath/Festive Season,80,466,High
+2026-11-01,2026,11,November,Bhimnagar,10,7,16,25,0,0,0,1,0,Diwali/Chhath/Festive Season,58,346,Medium
+2026-12-01,2026,12,December,Raxaul,18,9,20,33,0,0,0,1,0,Year-End Festive Transit,80,486,High
+2026-12-01,2026,12,December,Jogbani,12,6,31,37,0,0,0,1,0,Year-End Festive Transit,86,490,High
+2026-12-01,2026,12,December,Bhimnagar,7,6,15,23,0,0,0,1,0,Year-End Festive Transit,51,298,Medium

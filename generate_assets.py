@@ -283,18 +283,18 @@ print("Configured Item Weights:", ITEM_WEIGHTS)"""
         )
     )
 
-    # Cell 4: Load Historical Dataset (with Colab fallback generator)
+    # Cell 4: Load Historical Dataset (Local -> GitHub Raw URL -> Offline Fallback)
     cells.append(
         nbf.v4.new_markdown_cell(
             """## 3. Load Historical Dataset (2024–2026)
-Loads `border_smuggling_historical_2024_2026.csv` (108 rows: 3 Bihar–Nepal check posts × 36 months). If you open this notebook standalone in Google Colab without uploading the CSV, it automatically generates the identical baseline dataset so every cell runs cleanly out-of-the-box."""
+Loads `border_smuggling_historical_2024_2026.csv` (108 rows: 3 Bihar–Nepal check posts × 36 months) from the local workspace in VS Code, or automatically fetches it directly from **GitHub** when opened in Google Colab (with an offline fallback generator only if GitHub is unreachable)."""
         )
     )
 
     cells.append(
         nbf.v4.new_code_cell(
             """# ==============================================================================
-# 3. Load Historical Dataset (Auto-generates if missing in standalone Colab)
+# 3. Load Historical Dataset (Local -> GitHub Raw CSV -> Offline Fallback)
 # ==============================================================================
 def build_default_historical_csv(target_path: Path) -> pd.DataFrame:
     rng = np.random.default_rng(42)
@@ -349,13 +349,24 @@ def build_default_historical_csv(target_path: Path) -> pd.DataFrame:
     out_df.to_csv(target_path, index=False)
     return out_df
 
+GITHUB_RAW_CSV_URL = (
+    "https://raw.githubusercontent.com/veerendranayak/border-smuggling-forecast/"
+    "main/border_smuggling_historical_2024_2026.csv"
+)
+
 if CSV_FILE.exists():
     df_hist = pd.read_csv(CSV_FILE)
-    print(f"Loaded historical CSV: {CSV_FILE} ({len(df_hist)} rows)")
+    print(f"Loaded local historical CSV: {CSV_FILE} ({len(df_hist)} rows)")
 else:
-    print("CSV not found locally — generating default 108-row dataset...")
-    df_hist = build_default_historical_csv(CSV_FILE)
-    print(f"Generated and saved: {CSV_FILE} ({len(df_hist)} rows)")
+    try:
+        df_hist = pd.read_csv(GITHUB_RAW_CSV_URL)
+        df_hist.to_csv(CSV_FILE, index=False)
+        print(f"Loaded historical CSV directly from GitHub ({len(df_hist)} rows):")
+        print(f"  {GITHUB_RAW_CSV_URL}")
+    except Exception as exc:
+        print(f"Could not fetch CSV from GitHub ({exc}) — generating default 108-row dataset...")
+        df_hist = build_default_historical_csv(CSV_FILE)
+        print(f"Generated and saved: {CSV_FILE} ({len(df_hist)} rows)")
 
 # Recompute Weighted Risk Score & Risk Label using current ITEM_WEIGHTS
 df_hist["Weighted_Risk_Score"] = (

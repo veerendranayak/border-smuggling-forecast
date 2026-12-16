@@ -113,41 +113,41 @@ def build_two_slide_ppt() -> None:
     # 3 Main Cards
     cards_s1 = [
         (
-            "1. Operational Scope & Data",
+            "1. Operational Scope & Synthetic Data",
             TEAL,
             [
                 "• 3 Bihar–Nepal Check Posts: Raxaul, Jogbani, and Bhimnagar.",
-                "• 3 Years Historical Data (2024–2026): 108 monthly rows.",
+                "• Synthetic Demo Dataset (2024–2026): 108 monthly rows (no classified data).",
                 "• 4 Banned Categories Tracked:",
                 "   - FICN (Fake Indian Currency Notes)",
                 "   - Arms & Ammunition",
                 "   - Narcotics / Drugs",
                 "   - Contraband / Customs Goods",
-                "• Goal: Forecast surge months in 2027 to deploy extra force strength proactively.",
+                "• Goal: Forecast 2027 surge months to deploy extra strength proactively.",
             ],
         ),
         (
             "2. AI/ML Model & Severity Weights",
             NAVY,
             [
-                "• Model: Supervised ML (GradientBoostingRegressor) validated with 5-fold cross-validation.",
-                "• Input Signals: Check post, seasonality (month cycles), & event flags (Elections, By-Elections, Holi, Diwali/Chhath, Monsoon).",
-                "• Configurable Severity Weights:",
-                "   - Arms = 10  |  FICN = 8",
-                "   - Drugs = 6   |  Contraband = 4",
-                "• Weighted Risk Score maps each month to Low / Medium / High / Critical labels.",
+                "• Model: 4 Supervised ML models (GradientBoostingRegressor, 5-fold CV).",
+                "• Inputs: Check post, month seasonality (sin/cos), year trend & event flags (Elections, By-Elections, Holi, Festivals, Monsoon).",
+                "• Editable Severity Weights:",
+                "   - Arms = 10  |  FICN = 8  |  Drugs = 6  |  Contraband = 4",
+                "• Risk Score = 8×FICN + 10×Arms + 6×Drugs + 4×Contraband.",
+                "• Maps each month to Low / Medium / High / Critical.",
             ],
         ),
         (
             "3. Executive Output & Portability",
             AMBER,
             [
-                "• Plain-English Sentence Briefings (not just raw numbers): states check post, % influx vs. baseline, peak months, key items & trigger events.",
+                "• Plain-English Sentence Briefings: states check post, % influx vs. normal baseline, peak months, key items & trigger events.",
                 "• Actionable Force Multipliers:",
                 "   - Critical (≥520): 2.0x Strength (+100%)",
                 "   - High (380–519): 1.5x Strength (+50%)",
                 "   - Medium (250–379): 1.2x Strength (+20%)",
-                "• Works in Google Colab & VS Code; exports a styled 4-tab Excel worksheet.",
+                "• Runs in Google Colab (reads CSV from GitHub) & VS Code; exports 4-tab Excel.",
             ],
         ),
     ]
@@ -171,7 +171,7 @@ def build_two_slide_ppt() -> None:
         htf.vertical_anchor = MSO_ANCHOR.MIDDLE
         hp = htf.paragraphs[0]
         hp.text = f"  {title}"
-        hp.font.size = Pt(15)
+        hp.font.size = Pt(14.5)
         hp.font.bold = True
         hp.font.color.rgb = WHITE
 
@@ -182,9 +182,9 @@ def build_two_slide_ppt() -> None:
         for b_i, line in enumerate(bullets):
             bp = btf.paragraphs[0] if b_i == 0 else btf.add_paragraph()
             bp.text = line
-            bp.font.size = Pt(12.5)
+            bp.font.size = Pt(12)
             bp.font.color.rgb = DARK_SLATE
-            bp.space_after = Pt(6)
+            bp.space_after = Pt(5)
 
     # Bottom Domain Signals Strip
     strip = add_rounded_card(s1, Inches(0.55), Inches(6.3), Inches(12.22), Inches(0.85), RGBColor(0xE8, 0xF0, 0xFE), NAVY)
@@ -227,15 +227,21 @@ def build_two_slide_ppt() -> None:
 
     # Left Panel: Heatmap Chart inside a clean white card
     left_card = add_rounded_card(s2, Inches(0.5), Inches(1.5), Inches(6.95), Inches(4.85), WHITE, BORDER)
-    s2.shapes.add_picture(str(HEATMAP_PNG), Inches(0.62), Inches(1.72), width=Inches(6.7))
+    s2.shapes.add_picture(str(HEATMAP_PNG), Inches(0.62), Inches(1.66), width=Inches(6.7))
 
-    cap = s2.shapes.add_textbox(Inches(0.7), Inches(5.45), Inches(6.55), Inches(0.75))
+    cap = s2.shapes.add_textbox(Inches(0.68), Inches(5.32), Inches(6.6), Inches(0.95))
     ctf = cap.text_frame
     ctf.word_wrap = True
     cp = ctf.paragraphs[0]
-    cp.text = "How to Read: Scores ≥ 520 = CRITICAL (2.0x strength)  |  380–519 = HIGH (1.5x)  |  250–379 = MEDIUM (1.2x). Peak risk occurs in Nov 2027 when By-Elections overlap with Diwali/Chhath."
-    cp.font.size = Pt(11.5)
-    cp.font.color.rgb = MUTED
+    cp.text = "Thresholds: ≥ 520 CRITICAL (2.0x)  |  380–519 HIGH (1.5x)  |  250–379 MEDIUM (1.2x)."
+    cp.font.size = Pt(11)
+    cp.font.bold = True
+    cp.font.color.rgb = DARK_SLATE
+    cp2 = ctf.add_paragraph()
+    cp2.text = "2027 Assumptions (editable in Colab): Holi (Mar), By-Elections (Apr–May & Nov), Monsoon (Jul–Aug), Diwali/Chhath/Festive (Oct–Dec)."
+    cp2.font.size = Pt(10.5)
+    cp2.font.color.rgb = MUTED
+    cp2.space_before = Pt(3)
 
     # Right Panel: 4 Peak Window Callout Cards
     right_x = Inches(7.7)
@@ -289,16 +295,31 @@ def build_two_slide_ppt() -> None:
 
         wy += wh + wgap
 
-    # Bottom Footer Bar with Interactive Links
+    # Bottom Footer Bar with Clickable Colab & GitHub Links
     foot = add_rounded_card(s2, Inches(0.5), Inches(6.55), Inches(12.32), Inches(0.65), NAVY)
     ftf = foot.text_frame
     ftf.vertical_anchor = MSO_ANCHOR.MIDDLE
     fp = ftf.paragraphs[0]
     fp.alignment = PP_ALIGN.CENTER
-    fp.text = "Interactive Colab & Full 4-Tab Excel Worksheet:  github.com/veerendranayak/border-smuggling-forecast"
-    fp.font.size = Pt(12.5)
-    fp.font.bold = True
-    fp.font.color.rgb = WHITE
+
+    r1 = fp.add_run()
+    r1.text = "Run Live in Google Colab"
+    r1.font.size = Pt(12.5)
+    r1.font.bold = True
+    r1.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
+    r1.hyperlink.address = "https://colab.research.google.com/github/veerendranayak/border-smuggling-forecast/blob/main/border_smuggling_forecast_2027.ipynb"
+
+    r2 = fp.add_run()
+    r2.text = "    |    "
+    r2.font.size = Pt(12.5)
+    r2.font.color.rgb = WHITE
+
+    r3 = fp.add_run()
+    r3.text = "GitHub Repo (CSV, Excel, PPT & Kahoot): github.com/veerendranayak/border-smuggling-forecast"
+    r3.font.size = Pt(12.5)
+    r3.font.bold = True
+    r3.font.color.rgb = WHITE
+    r3.hyperlink.address = "https://github.com/veerendranayak/border-smuggling-forecast"
 
     prs.save(PPTX_PATH)
     print(f"Created 2-slide PowerPoint: {PPTX_PATH}")

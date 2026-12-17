@@ -66,9 +66,9 @@ def add_rounded_card(slide, left, top, width, height, fill_rgb, border_rgb=None)
 
 
 def build_two_slide_ppt() -> None:
-    """Build a clean, non-technical 16:9 2-slide executive PPTX:
-    Slide 1: Problem Statement
-    Slide 2: Proposed Solution
+    """Build a concise, low-text 16:9 2-slide executive PPTX:
+    Slide 1: Problem Statement (SSB role, porous border risks, trend-driven surges)
+    Slide 2: Proposed Solution (Visual risk map + 3 concise solution pillars)
     """
     prs = Presentation()
     prs.slide_width = Inches(13.333)
@@ -86,20 +86,19 @@ def build_two_slide_ppt() -> None:
     MUTED = RGBColor(0x52, 0x60, 0x6D)
 
     # =========================================================================
-    # SLIDE 1: PROBLEM STATEMENT (Simple, Executive, Non-Technical)
+    # SLIDE 1: PROBLEM STATEMENT (Concise, SSB Context, Low Text)
     # =========================================================================
     s1 = prs.slides.add_slide(blank_layout)
     bg1 = s1.background.fill
     bg1.solid()
     bg1.fore_color.rgb = LIGHT_BG
 
-    # Top Navy Banner
-    banner1 = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(1.3))
+    banner1 = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(1.25))
     banner1.fill.solid()
     banner1.fill.fore_color.rgb = NAVY
     banner1.line.fill.background()
 
-    tb = s1.shapes.add_textbox(Inches(0.6), Inches(0.18), Inches(12.1), Inches(0.95))
+    tb = s1.shapes.add_textbox(Inches(0.6), Inches(0.16), Inches(12.1), Inches(0.95))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
@@ -108,62 +107,52 @@ def build_two_slide_ppt() -> None:
     p.font.bold = True
     p.font.color.rgb = WHITE
     p2 = tf.add_paragraph()
-    p2.text = "Anticipating Cross-Border Smuggling Surges Across the India–Nepal Corridor"
+    p2.text = "Sashastra Seema Bal (SSB)  |  India–Nepal Border Smuggling Risk"
     p2.font.size = Pt(14.5)
     p2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
-    # 3 Simple, Clear Cards across Slide 1
     cards_s1 = [
         (
-            "Challenges & Security Risks",
-            CRIMSON,
-            [
-                "• Porous cross-border movement makes smuggling spikes hard to anticipate manually.",
-                "• Four high-risk banned categories:",
-                "   - FICN (Fake Indian Currency Notes)",
-                "   - Illegal Arms & Ammunition",
-                "   - Narcotics / Drugs",
-                "   - General Contraband Goods",
-                "• Fixed, year-round staffing leaves check posts stretched during sudden surges and under-utilized in quiet months.",
-            ],
-        ),
-        (
-            "3 Focus Exit / Entry Check Posts",
+            "SSB Border Role",
             NAVY,
             [
-                "• Raxaul (East Champaran):",
-                "   Major transit & trade corridor with the highest baseline risk across FICN, Arms & Contraband.",
-                "• Jogbani (Araria):",
-                "   Busy eastern crossing with elevated Drugs & festive-season smuggling.",
-                "• Bhimnagar (Supaul):",
-                "   Riverine / Kosi belt crossing where monsoon shifts contraband routes.",
+                "• Guards the open, friendly India–Nepal border.",
+                "• Manages check posts, frisking points & patrols.",
+                "• Stops smuggling & anti-national movement.",
             ],
         ),
         (
-            "Key Data Needed to Solve It",
+            "Porous Border Risks",
+            CRIMSON,
+            [
+                "• Open crossings enable sudden smuggling surges.",
+                "• Key threats: FICN, Arms, Drugs & Contraband.",
+                "• Fixed staffing gets stretched during peak spikes.",
+            ],
+        ),
+        (
+            "Trend-Driven Surges",
             TEAL,
             [
-                "• 3 Years of Past Records (2024–2026):",
-                "   Monthly incident counts per check post & item category (108-row demo dataset).",
-                "• Event & Seasonal Calendar:",
-                "   Elections & By-Elections (FICN & Arms spikes), Holi & Diwali/Chhath (Drugs spikes), and Monsoon shifts.",
-                "• Threat Priority Weights:",
-                "   Leadership-defined risk priority so Arms & FICN outweigh routine contraband.",
+                "• 3 Posts: Raxaul, Jogbani & Bhimnagar.",
+                "• Elections / By-Elections: FICN & Arms rise.",
+                "• Festivals (Holi / Diwali): Drugs & Contraband rise.",
+                "• Monsoon: Route shifts on riverine corridors.",
             ],
         ),
     ]
 
     card_w = Inches(3.85)
-    card_h = Inches(4.5)
+    card_h = Inches(4.3)
     gap = Inches(0.32)
     start_x = Inches(0.55)
-    start_y = Inches(1.62)
+    start_y = Inches(1.65)
 
     for idx, (title, accent, bullets) in enumerate(cards_s1):
         cx = start_x + idx * (card_w + gap)
         add_rounded_card(s1, cx, start_y, card_w, card_h, WHITE, BORDER)
 
-        hdr = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, cx, start_y, card_w, Inches(0.55))
+        hdr = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, cx, start_y, card_w, Inches(0.6))
         hdr.fill.solid()
         hdr.fill.fore_color.rgb = accent
         hdr.line.fill.background()
@@ -171,151 +160,139 @@ def build_two_slide_ppt() -> None:
         htf.vertical_anchor = MSO_ANCHOR.MIDDLE
         hp = htf.paragraphs[0]
         hp.text = f"  {title}"
-        hp.font.size = Pt(15)
+        hp.font.size = Pt(16)
         hp.font.bold = True
         hp.font.color.rgb = WHITE
 
-        btb = s1.shapes.add_textbox(cx + Inches(0.18), start_y + Inches(0.68), card_w - Inches(0.36), card_h - Inches(0.8))
+        btb = s1.shapes.add_textbox(cx + Inches(0.22), start_y + Inches(0.82), card_w - Inches(0.44), card_h - Inches(0.95))
         btf = btb.text_frame
         btf.word_wrap = True
         for b_i, line in enumerate(bullets):
             bp = btf.paragraphs[0] if b_i == 0 else btf.add_paragraph()
             bp.text = line
-            bp.font.size = Pt(12.5)
+            bp.font.size = Pt(14.5)
             bp.font.color.rgb = DARK_SLATE
-            bp.space_after = Pt(6)
+            bp.space_after = Pt(14)
 
-    # Bottom Core Question Strip
-    strip = add_rounded_card(s1, Inches(0.55), Inches(6.35), Inches(12.22), Inches(0.8), RGBColor(0xE8, 0xF0, 0xFE), NAVY)
+    strip = add_rounded_card(s1, Inches(0.55), Inches(6.28), Inches(12.22), Inches(0.8), RGBColor(0xE8, 0xF0, 0xFE), NAVY)
     stf = strip.text_frame
     stf.word_wrap = True
     stf.vertical_anchor = MSO_ANCHOR.MIDDLE
     sp = stf.paragraphs[0]
     sp.alignment = PP_ALIGN.CENTER
-    sp.text = "Core Operational Goal:  Predict WHICH check post and WHICH months will face high smuggling influx next year — so extra force strength can be deployed BEFORE the surge begins."
-    sp.font.size = Pt(13)
+    sp.text = "Goal: Predict high-risk months in advance so SSB can deploy extra strength before surges hit."
+    sp.font.size = Pt(14.5)
     sp.font.bold = True
     sp.font.color.rgb = NAVY
 
     # =========================================================================
-    # SLIDE 2: PROPOSED SOLUTION (Simple, Visual, Non-Technical)
+    # SLIDE 2: PROPOSED SOLUTION (Concise, Visual, Non-Technical)
     # =========================================================================
     s2 = prs.slides.add_slide(blank_layout)
     bg2 = s2.background.fill
     bg2.solid()
     bg2.fore_color.rgb = LIGHT_BG
 
-    # Top Navy Banner
     banner2 = s2.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(1.25))
     banner2.fill.solid()
     banner2.fill.fore_color.rgb = NAVY
     banner2.line.fill.background()
 
-    tb2 = s2.shapes.add_textbox(Inches(0.6), Inches(0.18), Inches(12.1), Inches(0.95))
+    tb2 = s2.shapes.add_textbox(Inches(0.6), Inches(0.16), Inches(12.1), Inches(0.95))
     tf2 = tb2.text_frame
     tf2.word_wrap = True
     p = tf2.paragraphs[0]
-    p.text = "Proposed Solution: AI-Assisted Deployment Planner (2027)"
-    p.font.size = Pt(27)
+    p.text = "Proposed Solution"
+    p.font.size = Pt(30)
     p.font.bold = True
     p.font.color.rgb = WHITE
     p2 = tf2.add_paragraph()
-    p2.text = "Turning 3 Years of Border Trends Into Clear Monthly Alerts & Force Deployment Guidance"
-    p2.font.size = Pt(14)
+    p2.text = "AI-Assisted Smuggling Forecast & Proactive Force Deployment (2027)"
+    p2.font.size = Pt(14.5)
     p2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
     # Left Panel: Visual 2027 Risk Heatmap
-    add_rounded_card(s2, Inches(0.5), Inches(1.5), Inches(6.95), Inches(4.85), WHITE, BORDER)
-    s2.shapes.add_picture(str(HEATMAP_PNG), Inches(0.62), Inches(1.66), width=Inches(6.7))
+    add_rounded_card(s2, Inches(0.5), Inches(1.55), Inches(6.95), Inches(4.7), WHITE, BORDER)
+    s2.shapes.add_picture(str(HEATMAP_PNG), Inches(0.62), Inches(1.78), width=Inches(6.7))
 
-    cap = s2.shapes.add_textbox(Inches(0.68), Inches(5.32), Inches(6.6), Inches(0.95))
+    cap = s2.shapes.add_textbox(Inches(0.68), Inches(5.48), Inches(6.6), Inches(0.65))
     ctf = cap.text_frame
     ctf.word_wrap = True
     cp = ctf.paragraphs[0]
-    cp.text = "At-a-Glance Risk Map:  Darker Red = Higher Smuggling Threat & Extra Strength Needed."
-    cp.font.size = Pt(11.5)
+    cp.text = "Darker Red = Peak Risk (Mar Holi, Apr–May By-Elections, Nov Overlap)"
+    cp.font.size = Pt(12.5)
     cp.font.bold = True
     cp.font.color.rgb = DARK_SLATE
-    cp2 = ctf.add_paragraph()
-    cp2.text = "2027 Peak Hotspots: March (Holi Drugs spike), Apr–May (By-Election FICN & Arms), and November (peak overlap with Diwali/Chhath). All assumptions are editable."
-    cp2.font.size = Pt(10.5)
-    cp2.font.color.rgb = MUTED
-    cp2.space_before = Pt(3)
 
-    # Right Panel: 3 Simple Non-Technical Solution Steps + Sample Output
+    # Right Panel: 3 Concise Solution Pillars
     right_x = Inches(7.7)
     right_w = Inches(5.12)
     solution_blocks = [
         (
-            "1. AI Learns Historical Patterns",
+            "1. Forecast from Past Trends",
             TEAL,
-            "Studies 3 years of past check-post data alongside elections, festivals, and monsoon seasons to forecast next year's monthly smuggling activity.",
+            "AI learns from 3 years of check-post history and event calendars to predict next year's surge months.",
         ),
         (
-            "2. Leadership Weights Set Priority",
+            "2. Prioritize High-Risk Threats",
             NAVY,
-            "Higher-threat items carry greater weight (Arms > FICN > Drugs > Contraband), automatically flagging each month as Low, Medium, High, or Critical risk.",
+            "Editable severity weights (Arms > FICN > Drugs > Contraband) flag Low, Medium, High & Critical risk.",
         ),
         (
-            "3. Plain-English Action Briefings",
-            AMBER,
-            "Instead of complex tables, commanders receive clear sentences: e.g., \"Raxaul faces +64% influx in FICN & Arms during Apr–May 2027 — deploy 2.0x strength.\"",
-        ),
-        (
-            "4. Ready-to-Use Planning Worksheet",
+            "3. Actionable Deployment Alerts",
             CRIMSON,
-            "Delivers a simple Excel workbook (4 tabs) + interactive Google Colab planner so officers can adjust weights or event dates anytime.",
+            "Plain-English alerts & Excel/Colab worksheet guide 1.2x–2.0x reinforcement before peaks occur.",
         ),
     ]
 
-    wy = Inches(1.5)
-    wh = Inches(1.12)
-    wgap = Inches(0.12)
+    wy = Inches(1.55)
+    wh = Inches(1.42)
+    wgap = Inches(0.22)
     for title, accent, desc in solution_blocks:
         add_rounded_card(s2, right_x, wy, right_w, wh, WHITE, BORDER)
-        bar = s2.shapes.add_shape(MSO_SHAPE.RECTANGLE, right_x, wy, Inches(0.12), wh)
+        bar = s2.shapes.add_shape(MSO_SHAPE.RECTANGLE, right_x, wy, Inches(0.14), wh)
         bar.fill.solid()
         bar.fill.fore_color.rgb = accent
         bar.line.fill.background()
 
-        wtb = s2.shapes.add_textbox(right_x + Inches(0.22), wy + Inches(0.08), right_w - Inches(0.32), wh - Inches(0.14))
+        wtb = s2.shapes.add_textbox(right_x + Inches(0.26), wy + Inches(0.14), right_w - Inches(0.38), wh - Inches(0.22))
         wtf = wtb.text_frame
         wtf.word_wrap = True
         wp1 = wtf.paragraphs[0]
         wp1.text = title
-        wp1.font.size = Pt(12.5)
+        wp1.font.size = Pt(15)
         wp1.font.bold = True
         wp1.font.color.rgb = accent
         wp2 = wtf.add_paragraph()
         wp2.text = desc
-        wp2.font.size = Pt(11)
+        wp2.font.size = Pt(13)
         wp2.font.color.rgb = DARK_SLATE
-        wp2.space_before = Pt(3)
+        wp2.space_before = Pt(6)
 
         wy += wh + wgap
 
-    # Bottom Footer Bar with Clickable Colab & GitHub Links
-    foot = add_rounded_card(s2, Inches(0.5), Inches(6.55), Inches(12.32), Inches(0.65), NAVY)
+    # Bottom Footer Bar with Clickable Links
+    foot = add_rounded_card(s2, Inches(0.5), Inches(6.5), Inches(12.32), Inches(0.65), NAVY)
     ftf = foot.text_frame
     ftf.vertical_anchor = MSO_ANCHOR.MIDDLE
     fp = ftf.paragraphs[0]
     fp.alignment = PP_ALIGN.CENTER
 
     r1 = fp.add_run()
-    r1.text = "Try the Interactive Planner (Google Colab)"
-    r1.font.size = Pt(12.5)
+    r1.text = "Try Live Planner (Google Colab)"
+    r1.font.size = Pt(13)
     r1.font.bold = True
     r1.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
     r1.hyperlink.address = "https://colab.research.google.com/github/veerendranayak/border-smuggling-forecast/blob/main/border_smuggling_forecast_2027.ipynb"
 
     r2 = fp.add_run()
     r2.text = "    |    "
-    r2.font.size = Pt(12.5)
+    r2.font.size = Pt(13)
     r2.font.color.rgb = WHITE
 
     r3 = fp.add_run()
-    r3.text = "All Project Files (Excel, CSV & Quiz): github.com/veerendranayak/border-smuggling-forecast"
-    r3.font.size = Pt(12.5)
+    r3.text = "Project Files & Worksheet: github.com/veerendranayak/border-smuggling-forecast"
+    r3.font.size = Pt(13)
     r3.font.bold = True
     r3.font.color.rgb = WHITE
     r3.hyperlink.address = "https://github.com/veerendranayak/border-smuggling-forecast"

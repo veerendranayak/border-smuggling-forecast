@@ -66,7 +66,10 @@ def add_rounded_card(slide, left, top, width, height, fill_rgb, border_rgb=None)
 
 
 def build_two_slide_ppt() -> None:
-    """Build a polished 16:9 2-slide executive PPTX."""
+    """Build a clean, non-technical 16:9 2-slide executive PPTX:
+    Slide 1: Problem Statement
+    Slide 2: Proposed Solution
+    """
     prs = Presentation()
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
@@ -83,86 +86,83 @@ def build_two_slide_ppt() -> None:
     MUTED = RGBColor(0x52, 0x60, 0x6D)
 
     # =========================================================================
-    # SLIDE 1: Problem Statement, Dataset & AI/ML Forecasting Approach
+    # SLIDE 1: PROBLEM STATEMENT (Simple, Executive, Non-Technical)
     # =========================================================================
     s1 = prs.slides.add_slide(blank_layout)
-    # Background
     bg1 = s1.background.fill
     bg1.solid()
     bg1.fore_color.rgb = LIGHT_BG
 
     # Top Navy Banner
-    banner1 = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(1.35))
+    banner1 = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0), Inches(0), Inches(13.333), Inches(1.3))
     banner1.fill.solid()
     banner1.fill.fore_color.rgb = NAVY
     banner1.line.fill.background()
 
-    tb = s1.shapes.add_textbox(Inches(0.6), Inches(0.2), Inches(12.1), Inches(1.0))
+    tb = s1.shapes.add_textbox(Inches(0.6), Inches(0.18), Inches(12.1), Inches(0.95))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = "India–Nepal Border Trans-Smuggling AI Forecasting (2027)"
-    p.font.size = Pt(28)
+    p.text = "Problem Statement"
+    p.font.size = Pt(30)
     p.font.bold = True
     p.font.color.rgb = WHITE
     p2 = tf.add_paragraph()
-    p2.text = "Slide 1 of 2  |  Operational Challenge, Historical Dataset & Weighted ML Architecture"
-    p2.font.size = Pt(14)
+    p2.text = "Anticipating Cross-Border Smuggling Surges Across the India–Nepal Corridor"
+    p2.font.size = Pt(14.5)
     p2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
-    # 3 Main Cards
+    # 3 Simple, Clear Cards across Slide 1
     cards_s1 = [
         (
-            "1. Operational Scope & Synthetic Data",
-            TEAL,
+            "Challenges & Security Risks",
+            CRIMSON,
             [
-                "• 3 Bihar–Nepal Check Posts: Raxaul, Jogbani, and Bhimnagar.",
-                "• Synthetic Demo Dataset (2024–2026): 108 monthly rows (no classified data).",
-                "• 4 Banned Categories Tracked:",
+                "• Porous cross-border movement makes smuggling spikes hard to anticipate manually.",
+                "• Four high-risk banned categories:",
                 "   - FICN (Fake Indian Currency Notes)",
-                "   - Arms & Ammunition",
+                "   - Illegal Arms & Ammunition",
                 "   - Narcotics / Drugs",
-                "   - Contraband / Customs Goods",
-                "• Goal: Forecast 2027 surge months to deploy extra strength proactively.",
+                "   - General Contraband Goods",
+                "• Fixed, year-round staffing leaves check posts stretched during sudden surges and under-utilized in quiet months.",
             ],
         ),
         (
-            "2. AI/ML Model & Severity Weights",
+            "3 Focus Exit / Entry Check Posts",
             NAVY,
             [
-                "• Model: 4 Supervised ML models (GradientBoostingRegressor, 5-fold CV).",
-                "• Inputs: Check post, month seasonality (sin/cos), year trend & event flags (Elections, By-Elections, Holi, Festivals, Monsoon).",
-                "• Editable Severity Weights:",
-                "   - Arms = 10  |  FICN = 8  |  Drugs = 6  |  Contraband = 4",
-                "• Risk Score = 8×FICN + 10×Arms + 6×Drugs + 4×Contraband.",
-                "• Maps each month to Low / Medium / High / Critical.",
+                "• Raxaul (East Champaran):",
+                "   Major transit & trade corridor with the highest baseline risk across FICN, Arms & Contraband.",
+                "• Jogbani (Araria):",
+                "   Busy eastern crossing with elevated Drugs & festive-season smuggling.",
+                "• Bhimnagar (Supaul):",
+                "   Riverine / Kosi belt crossing where monsoon shifts contraband routes.",
             ],
         ),
         (
-            "3. Executive Output & Portability",
-            AMBER,
+            "Key Data Needed to Solve It",
+            TEAL,
             [
-                "• Plain-English Sentence Briefings: states check post, % influx vs. normal baseline, peak months, key items & trigger events.",
-                "• Actionable Force Multipliers:",
-                "   - Critical (≥520): 2.0x Strength (+100%)",
-                "   - High (380–519): 1.5x Strength (+50%)",
-                "   - Medium (250–379): 1.2x Strength (+20%)",
-                "• Runs in Google Colab (reads CSV from GitHub) & VS Code; exports 4-tab Excel.",
+                "• 3 Years of Past Records (2024–2026):",
+                "   Monthly incident counts per check post & item category (108-row demo dataset).",
+                "• Event & Seasonal Calendar:",
+                "   Elections & By-Elections (FICN & Arms spikes), Holi & Diwali/Chhath (Drugs spikes), and Monsoon shifts.",
+                "• Threat Priority Weights:",
+                "   Leadership-defined risk priority so Arms & FICN outweigh routine contraband.",
             ],
         ),
     ]
 
     card_w = Inches(3.85)
-    card_h = Inches(4.45)
+    card_h = Inches(4.5)
     gap = Inches(0.32)
     start_x = Inches(0.55)
-    start_y = Inches(1.65)
+    start_y = Inches(1.62)
 
     for idx, (title, accent, bullets) in enumerate(cards_s1):
         cx = start_x + idx * (card_w + gap)
         add_rounded_card(s1, cx, start_y, card_w, card_h, WHITE, BORDER)
 
-        # Accent header bar inside card
         hdr = s1.shapes.add_shape(MSO_SHAPE.RECTANGLE, cx, start_y, card_w, Inches(0.55))
         hdr.fill.solid()
         hdr.fill.fore_color.rgb = accent
@@ -171,35 +171,34 @@ def build_two_slide_ppt() -> None:
         htf.vertical_anchor = MSO_ANCHOR.MIDDLE
         hp = htf.paragraphs[0]
         hp.text = f"  {title}"
-        hp.font.size = Pt(14.5)
+        hp.font.size = Pt(15)
         hp.font.bold = True
         hp.font.color.rgb = WHITE
 
-        # Body bullets
         btb = s1.shapes.add_textbox(cx + Inches(0.18), start_y + Inches(0.68), card_w - Inches(0.36), card_h - Inches(0.8))
         btf = btb.text_frame
         btf.word_wrap = True
         for b_i, line in enumerate(bullets):
             bp = btf.paragraphs[0] if b_i == 0 else btf.add_paragraph()
             bp.text = line
-            bp.font.size = Pt(12)
+            bp.font.size = Pt(12.5)
             bp.font.color.rgb = DARK_SLATE
-            bp.space_after = Pt(5)
+            bp.space_after = Pt(6)
 
-    # Bottom Domain Signals Strip
-    strip = add_rounded_card(s1, Inches(0.55), Inches(6.3), Inches(12.22), Inches(0.85), RGBColor(0xE8, 0xF0, 0xFE), NAVY)
+    # Bottom Core Question Strip
+    strip = add_rounded_card(s1, Inches(0.55), Inches(6.35), Inches(12.22), Inches(0.8), RGBColor(0xE8, 0xF0, 0xFE), NAVY)
     stf = strip.text_frame
     stf.word_wrap = True
     stf.vertical_anchor = MSO_ANCHOR.MIDDLE
     sp = stf.paragraphs[0]
     sp.alignment = PP_ALIGN.CENTER
-    sp.text = "Key Intelligence Signals Learned by AI:   Elections / By-Elections → FICN & Arms Surge   |   Holi & Festivals → Drugs Surge   |   Monsoon & Festive Transit → Contraband Shifts"
+    sp.text = "Core Operational Goal:  Predict WHICH check post and WHICH months will face high smuggling influx next year — so extra force strength can be deployed BEFORE the surge begins."
     sp.font.size = Pt(13)
     sp.font.bold = True
     sp.font.color.rgb = NAVY
 
     # =========================================================================
-    # SLIDE 2: 2027 Forecast Results & Force Deployment Plan
+    # SLIDE 2: PROPOSED SOLUTION (Simple, Visual, Non-Technical)
     # =========================================================================
     s2 = prs.slides.add_slide(blank_layout)
     bg2 = s2.background.fill
@@ -216,63 +215,63 @@ def build_two_slide_ppt() -> None:
     tf2 = tb2.text_frame
     tf2.word_wrap = True
     p = tf2.paragraphs[0]
-    p.text = "2027 Trans-Smuggling Forecast & Force Deployment Plan"
+    p.text = "Proposed Solution: AI-Assisted Deployment Planner (2027)"
     p.font.size = Pt(27)
     p.font.bold = True
     p.font.color.rgb = WHITE
     p2 = tf2.add_paragraph()
-    p2.text = "Slide 2 of 2  |  Predicted Peak Windows, % Influx Above Baseline & Recommended Strength"
-    p2.font.size = Pt(13.5)
+    p2.text = "Turning 3 Years of Border Trends Into Clear Monthly Alerts & Force Deployment Guidance"
+    p2.font.size = Pt(14)
     p2.font.color.rgb = RGBColor(0xCB, 0xD5, 0xE1)
 
-    # Left Panel: Heatmap Chart inside a clean white card
-    left_card = add_rounded_card(s2, Inches(0.5), Inches(1.5), Inches(6.95), Inches(4.85), WHITE, BORDER)
+    # Left Panel: Visual 2027 Risk Heatmap
+    add_rounded_card(s2, Inches(0.5), Inches(1.5), Inches(6.95), Inches(4.85), WHITE, BORDER)
     s2.shapes.add_picture(str(HEATMAP_PNG), Inches(0.62), Inches(1.66), width=Inches(6.7))
 
     cap = s2.shapes.add_textbox(Inches(0.68), Inches(5.32), Inches(6.6), Inches(0.95))
     ctf = cap.text_frame
     ctf.word_wrap = True
     cp = ctf.paragraphs[0]
-    cp.text = "Thresholds: ≥ 520 CRITICAL (2.0x)  |  380–519 HIGH (1.5x)  |  250–379 MEDIUM (1.2x)."
-    cp.font.size = Pt(11)
+    cp.text = "At-a-Glance Risk Map:  Darker Red = Higher Smuggling Threat & Extra Strength Needed."
+    cp.font.size = Pt(11.5)
     cp.font.bold = True
     cp.font.color.rgb = DARK_SLATE
     cp2 = ctf.add_paragraph()
-    cp2.text = "2027 Assumptions (editable in Colab): Holi (Mar), By-Elections (Apr–May & Nov), Monsoon (Jul–Aug), Diwali/Chhath/Festive (Oct–Dec)."
+    cp2.text = "2027 Peak Hotspots: March (Holi Drugs spike), Apr–May (By-Election FICN & Arms), and November (peak overlap with Diwali/Chhath). All assumptions are editable."
     cp2.font.size = Pt(10.5)
     cp2.font.color.rgb = MUTED
     cp2.space_before = Pt(3)
 
-    # Right Panel: 4 Peak Window Callout Cards
+    # Right Panel: 3 Simple Non-Technical Solution Steps + Sample Output
     right_x = Inches(7.7)
     right_w = Inches(5.12)
-    windows = [
+    solution_blocks = [
         (
-            "MARCH 2027  —  Holi Festival (Drugs Spike)",
-            AMBER,
-            "Drugs predicted to surge +168% to +173% across all 3 posts. Deploy 2.0x at Raxaul (Critical) & 1.5x at Jogbani (High).",
-        ),
-        (
-            "APRIL–MAY 2027  —  By-Elections (FICN & Arms)",
-            CRIMSON,
-            "FICN (+77% to +121%) and Arms (+75% to +97%) surge. Deploy 2.0x at Raxaul (Critical) & 1.5x at Jogbani (High).",
-        ),
-        (
-            "NOVEMBER 2027  —  Peak Overlap (All Categories)",
-            CRIMSON,
-            "Highest annual influx (+74% to +86%) as By-Elections coincide with Diwali/Chhath. Deploy 2.0x at Raxaul & Jogbani; 1.5x at Bhimnagar.",
-        ),
-        (
-            "OCT & DEC 2027  —  Festive & Year-End Transit",
+            "1. AI Learns Historical Patterns",
             TEAL,
-            "Drugs (+57% to +79%) and Contraband (+36% to +72%) rise. Maintain 1.5x reinforcement at Raxaul & Jogbani; 1.2x at Bhimnagar.",
+            "Studies 3 years of past check-post data alongside elections, festivals, and monsoon seasons to forecast next year's monthly smuggling activity.",
+        ),
+        (
+            "2. Leadership Weights Set Priority",
+            NAVY,
+            "Higher-threat items carry greater weight (Arms > FICN > Drugs > Contraband), automatically flagging each month as Low, Medium, High, or Critical risk.",
+        ),
+        (
+            "3. Plain-English Action Briefings",
+            AMBER,
+            "Instead of complex tables, commanders receive clear sentences: e.g., \"Raxaul faces +64% influx in FICN & Arms during Apr–May 2027 — deploy 2.0x strength.\"",
+        ),
+        (
+            "4. Ready-to-Use Planning Worksheet",
+            CRIMSON,
+            "Delivers a simple Excel workbook (4 tabs) + interactive Google Colab planner so officers can adjust weights or event dates anytime.",
         ),
     ]
 
     wy = Inches(1.5)
     wh = Inches(1.12)
     wgap = Inches(0.12)
-    for title, accent, desc in windows:
+    for title, accent, desc in solution_blocks:
         add_rounded_card(s2, right_x, wy, right_w, wh, WHITE, BORDER)
         bar = s2.shapes.add_shape(MSO_SHAPE.RECTANGLE, right_x, wy, Inches(0.12), wh)
         bar.fill.solid()
@@ -284,7 +283,7 @@ def build_two_slide_ppt() -> None:
         wtf.word_wrap = True
         wp1 = wtf.paragraphs[0]
         wp1.text = title
-        wp1.font.size = Pt(12)
+        wp1.font.size = Pt(12.5)
         wp1.font.bold = True
         wp1.font.color.rgb = accent
         wp2 = wtf.add_paragraph()
@@ -303,7 +302,7 @@ def build_two_slide_ppt() -> None:
     fp.alignment = PP_ALIGN.CENTER
 
     r1 = fp.add_run()
-    r1.text = "Run Live in Google Colab"
+    r1.text = "Try the Interactive Planner (Google Colab)"
     r1.font.size = Pt(12.5)
     r1.font.bold = True
     r1.font.color.rgb = RGBColor(0x93, 0xC5, 0xFD)
@@ -315,7 +314,7 @@ def build_two_slide_ppt() -> None:
     r2.font.color.rgb = WHITE
 
     r3 = fp.add_run()
-    r3.text = "GitHub Repo (CSV, Excel, PPT & Kahoot): github.com/veerendranayak/border-smuggling-forecast"
+    r3.text = "All Project Files (Excel, CSV & Quiz): github.com/veerendranayak/border-smuggling-forecast"
     r3.font.size = Pt(12.5)
     r3.font.bold = True
     r3.font.color.rgb = WHITE
